@@ -1,0 +1,174 @@
+---
+import '@/styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  ogImage?: string;
+  canonical?: string;
+}
+
+const {
+  title = 'Efactu.app - Facturación Electrónica para PyMEs en Paraguay',
+  description = 'Gestiona tu negocio, emite facturas electrónicas y cumple con la normativa de la SET de forma rápida, segura y 100% en la nube.',
+  keywords = 'facturación electrónica, factura electrónica paraguay, SET, PyME, software contable, gestión empresarial, facturación en la nube, efactu',
+  ogImage = '/dashboard.png',
+  canonical = 'https://www.efactu.app',
+} = Astro.props;
+
+const siteUrl = 'https://www.efactu.app';
+const currentUrl = canonical || siteUrl;
+---
+
+<!doctype html>
+<html lang="es-PY">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Efactu.app" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    
+    <!-- Geo Tags -->
+    <meta name="geo.region" content="PY" />
+    <meta name="geo.placename" content="Paraguay" />
+    
+    <!-- Language Tags -->
+    <link rel="alternate" hreflang="es-py" href={currentUrl} />
+    <link rel="alternate" hreflang="es" href={currentUrl} />
+    <link rel="alternate" hreflang="x-default" href={currentUrl} />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href={currentUrl} />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={currentUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${siteUrl}${ogImage}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Efactu.app" />
+    <meta property="og:locale" content="es_PY" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={currentUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteUrl}${ogImage}`} />
+    <meta name="twitter:creator" content="@efactu_app" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.ico" />
+    
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Round"
+      rel="stylesheet"
+    />
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" is:inline>
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Efactu.app",
+        "alternateName": "Efactu",
+        "url": "https://www.efactu.app",
+        "logo": "https://www.efactu.app/efactu-logo.svg",
+        "description": "Sistema de facturación electrónica en la nube para PyMEs en Paraguay. Cumple con la normativa de la SET de forma rápida y segura.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "PYG",
+          "description": "Plan gratuito disponible"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "ratingCount": "150"
+        },
+        "provider": {
+          "@type": "Organization",
+          "name": "Efactu.app",
+          "url": "https://www.efactu.app",
+          "logo": "https://www.efactu.app/efactu-logo.svg",
+          "sameAs": [
+            "https://www.facebook.com/efactu",
+            "https://www.instagram.com/efactu",
+            "https://x.com/efactu_app"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "info@efactu.app",
+            "contactType": "Customer Service",
+            "areaServed": "PY",
+            "availableLanguage": "Spanish"
+          }
+        },
+        "featureList": [
+          "Facturación electrónica",
+          "Gestión de inventario",
+          "Control de caja",
+          "Reportes en tiempo real",
+          "Cumplimiento normativo SET",
+          "Acceso desde cualquier dispositivo"
+        ]
+      }
+    </script>
+    
+    <script type="application/ld+json" is:inline>
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Efactu.app",
+        "url": "https://www.efactu.app",
+        "logo": "https://www.efactu.app/efactu-logo.svg",
+        "description": "Sistema de facturación electrónica para PyMEs en Paraguay",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "PY",
+          "addressLocality": "Paraguay"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "info@efactu.app",
+          "contactType": "Customer Support",
+          "areaServed": "PY",
+          "availableLanguage": ["Spanish"]
+        }
+      }
+    </script>
+    
+    <!-- Theme script (runs before page load to prevent flash) -->
+    <script is:inline>
+      const theme = localStorage.getItem('theme') || 'light';
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+  </head>
+  <body class="font-sans bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark transition-colors duration-300">
+    <slot />
+  </body>
+</html>

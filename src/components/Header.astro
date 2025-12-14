@@ -1,0 +1,158 @@
+---
+---
+
+<header class="fixed w-full z-50 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md border-b border-border-light dark:border-border-dark transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+      <!-- Logo -->
+      <div class="shrink-0 flex items-center">
+        <a href="/" class="flex items-center">
+          <img
+            alt="Efactu.app Logo"
+            class="h-8 w-auto dark:hidden"
+            src="/efactu-logo.svg"
+          />
+          <img
+            alt="Efactu.app Logo"
+            class="h-8 w-auto hidden dark:block"
+            src="/efactu-logo-white.svg"
+          />
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex space-x-8">
+        <a
+          class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary font-medium transition-colors"
+          href="#features"
+        >
+          Características
+        </a>
+        <a
+          class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary font-medium transition-colors"
+          href="#security"
+        >
+          Seguridad
+        </a>
+        <a
+          class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary font-medium transition-colors"
+          href="#pricing"
+        >
+          Planes
+        </a>
+        <a
+          class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary font-medium transition-colors"
+          href="#contact"
+        >
+          Contacto
+        </a>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="hidden md:flex items-center space-x-4">
+        <a
+          class="text-gray-700 dark:text-gray-200 hover:text-primary dark:hover:text-primary font-medium transition-colors"
+          href="https://www.efactu.app"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Iniciar sesión
+        </a>
+        <a
+          class="bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-lg font-medium transition-all shadow-lg shadow-primary/30 hover:shadow-primary/50"
+          href="mailto:info@efactu.app?subject=Solicitud de Acceso&body=Hola, me gustaría solicitar acceso a Efactu.app."
+        >
+          Solicita una Cuenta
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden text-gray-600 dark:text-gray-300 hover:text-primary focus:outline-none"
+        aria-label="Toggle menu"
+        type="button"
+      >
+        <span class="material-icons-round text-3xl" id="menu-icon">menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 z-40 hidden md:hidden">
+  <!-- Backdrop -->
+  <div id="mobile-backdrop" class="absolute inset-0 bg-black/50"></div>
+  
+  <!-- Menu Content -->
+  <div class="absolute top-20 left-0 right-0 bottom-0 bg-white dark:bg-gray-900 overflow-y-auto">
+    <nav class="flex flex-col p-6 space-y-4">
+      <a
+        href="#features"
+        class="mobile-link text-gray-700 dark:text-gray-200 hover:text-primary font-semibold text-lg py-3 border-b border-gray-200 dark:border-gray-700"
+      >
+        Características
+      </a>
+      <a
+        href="#security"
+        class="mobile-link text-gray-700 dark:text-gray-200 hover:text-primary font-semibold text-lg py-3 border-b border-gray-200 dark:border-gray-700"
+      >
+        Seguridad
+      </a>
+      <a
+        href="#pricing"
+        class="mobile-link text-gray-700 dark:text-gray-200 hover:text-primary font-semibold text-lg py-3 border-b border-gray-200 dark:border-gray-700"
+      >
+        Planes
+      </a>
+      <a
+        href="#contact"
+        class="mobile-link text-gray-700 dark:text-gray-200 hover:text-primary font-semibold text-lg py-3 border-b border-gray-200 dark:border-gray-700"
+      >
+        Contacto
+      </a>
+      
+      <div class="pt-4 space-y-4">
+        <a
+          href="https://www.efactu.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mobile-link block text-center text-gray-700 dark:text-gray-200 hover:text-primary font-semibold text-lg py-3 border border-gray-300 dark:border-gray-600 rounded-xl"
+        >
+          Iniciar sesión
+        </a>
+        <a
+          href="mailto:info@efactu.app?subject=Solicitud de Acceso&body=Hola, me gustaría solicitar acceso a Efactu.app."
+          class="mobile-link block text-center bg-primary hover:bg-primary-dark text-white px-6 py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary/30"
+        >
+          Solicita una Cuenta
+        </a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+  const backdrop = document.getElementById('mobile-backdrop');
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+
+  function toggleMenu() {
+    const isHidden = mobileMenu?.classList.contains('hidden');
+    if (isHidden) {
+      mobileMenu?.classList.remove('hidden');
+      if (menuIcon) menuIcon.textContent = 'close';
+      document.body.style.overflow = 'hidden';
+    } else {
+      mobileMenu?.classList.add('hidden');
+      if (menuIcon) menuIcon.textContent = 'menu';
+      document.body.style.overflow = '';
+    }
+  }
+
+  menuBtn?.addEventListener('click', toggleMenu);
+  backdrop?.addEventListener('click', toggleMenu);
+  mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+</script>

@@ -1,0 +1,82 @@
+---
+interface Feature {
+  icon: string;
+  iconColor: string;
+  iconBg: string;
+  title: string;
+  description: string;
+}
+
+const features: Feature[] = [
+  {
+    icon: 'receipt_long',
+    iconColor: 'text-primary',
+    iconBg: 'bg-purple-100 dark:bg-purple-900/30',
+    title: 'Facturación Ilimitada',
+    description: 'Emite facturas electrónicas válidas por la SET sin límites de cantidad, desde cualquier dispositivo.',
+  },
+  {
+    icon: 'inventory_2',
+    iconColor: 'text-blue-600 dark:text-blue-400',
+    iconBg: 'bg-blue-100 dark:bg-blue-900/30',
+    title: 'Control de Stock',
+    description: 'Gestiona tu inventario en tiempo real. Entradas, salidas y alertas de stock bajo automáticas.',
+  },
+  {
+    icon: 'point_of_sale',
+    iconColor: 'text-green-600 dark:text-green-400',
+    iconBg: 'bg-green-100 dark:bg-green-900/30',
+    title: 'Punto de Venta (POS)',
+    description: 'Interfaz ágil para ventas rápidas en mostrador. Compatible con lectores de código de barras.',
+  },
+  {
+    icon: 'insights',
+    iconColor: 'text-orange-600 dark:text-orange-400',
+    iconBg: 'bg-orange-100 dark:bg-orange-900/30',
+    title: 'Reportes Inteligentes',
+    description: 'Visualiza tus ventas, ganancias y productos más vendidos con gráficos fáciles de entender.',
+  },
+  {
+    icon: 'account_circle',
+    iconColor: 'text-pink-600 dark:text-pink-400',
+    iconBg: 'bg-pink-100 dark:bg-pink-900/30',
+    title: 'Clientes y Proveedores',
+    description: 'Base de datos completa con historial de transacciones y estados de cuenta corriente.',
+  },
+  {
+    icon: 'cloud_sync',
+    iconColor: 'text-teal-600 dark:text-teal-400',
+    iconBg: 'bg-teal-100 dark:bg-teal-900/30',
+    title: 'Firma Digital Incluida',
+    description: 'Te ayudamos a gestionar tu firma digital para que empieces a facturar sin complicaciones legales.',
+  },
+];
+---
+
+<section class="py-20 bg-white dark:bg-surface-dark transition-colors duration-300" id="features">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-2">Todo en uno</h2>
+      <p class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+        Potencia tu gestión administrativa
+      </p>
+      <p class="text-gray-600 dark:text-gray-400">
+        Todas las herramientas que necesitas para llevar el control de tu empresa en un solo lugar.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {
+        features.map((feature) => (
+          <div class="group p-8 rounded-2xl bg-background-light dark:bg-background-dark border border-transparent hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+            <div class={`w-12 h-12 ${feature.iconBg} rounded-xl flex items-center justify-center ${feature.iconColor} mb-6 group-hover:scale-110 transition-transform`}>
+              <span class="material-icons-round text-2xl">{feature.icon}</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">{feature.title}</h3>
+            <p class="text-gray-600 dark:text-gray-400">{feature.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

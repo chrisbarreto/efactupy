@@ -1,0 +1,122 @@
+---
+interface PricingPlan {
+  name: string;
+  description: string;
+  price: string;
+  priceLabel: string;
+  features: Array<{ text: string; included: boolean }>;
+  cta: {
+    text: string;
+    href: string;
+    primary: boolean;
+  };
+  popular?: boolean;
+  note?: string;
+}
+
+const plans: PricingPlan[] = [
+  {
+    name: 'Plan Emprendedor',
+    description: 'Ideal para profesionales independientes.',
+    price: 'Gratis',
+    priceLabel: '/mes',
+    features: [
+      { text: 'Hasta 15 facturas mensuales', included: true },
+      { text: '1 Usuario', included: true },
+      { text: 'Reportes básicos', included: true },
+      { text: 'Sin control de stock', included: false },
+    ],
+    cta: {
+      text: 'Empezar Gratis',
+      href: '#',
+      primary: false,
+    },
+  },
+  {
+    name: 'Plan PyME Pro',
+    description: 'Para negocios en crecimiento.',
+    price: '99.000 Gs',
+    priceLabel: '/mes',
+    features: [
+      { text: 'Facturación Ilimitada', included: true },
+      { text: 'Usuarios Ilimitados', included: true },
+      { text: 'Control de Stock y POS', included: true },
+      { text: 'Soporte Prioritario WhatsApp', included: true },
+
+    ],
+    cta: {
+      text: 'Prueba 14 días Gratis',
+      href: '#',
+      primary: true,
+    },
+    popular: true,
+    note: 'No requiere tarjeta de crédito',
+  },
+];
+---
+
+<section class="py-24 bg-white dark:bg-surface-dark transition-colors duration-300" id="pricing">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-2">Planes Simples</h2>
+      <p class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+        Elige el plan ideal para tu crecimiento
+      </p>
+      <p class="text-gray-600 dark:text-gray-400">Sin contratos forzosos. Cancela cuando quieras.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      {
+        plans.map((plan) => (
+          <div
+            class={`rounded-2xl ${
+              plan.popular
+                ? 'border-2 border-primary bg-white dark:bg-gray-800 shadow-2xl shadow-primary/10 transform md:-translate-y-4'
+                : 'border border-gray-200 dark:border-gray-700 bg-background-light dark:bg-background-dark hover:border-primary/50 transition-colors'
+            } p-8 flex flex-col relative`}
+          >
+            {plan.popular && (
+              <div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 rounded-bl-xl rounded-tr-lg">
+                POPULAR
+              </div>
+            )}
+
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white">{plan.name}</h3>
+            <p class="text-gray-500 dark:text-gray-400 mt-2 text-sm">{plan.description}</p>
+
+            <div class="my-6">
+              <span class="text-4xl font-extrabold text-gray-900 dark:text-white">{plan.price}</span>
+              <span class="text-gray-500 dark:text-gray-400">{plan.priceLabel}</span>
+            </div>
+
+            <ul class="space-y-4 mb-8 flex-1">
+              {plan.features.map((feature) => (
+                <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                  <span class={`material-icons-round text-xl ${feature.included ? 'text-green-500' : 'text-gray-400'}`}>
+                    {feature.included ? 'check' : 'close'}
+                  </span>
+                  {feature.text}
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={plan.cta.href}
+              class={`block w-full py-3 px-6 text-center rounded-xl font-semibold transition-all ${
+                plan.cta.primary
+                  ? 'bg-primary text-white hover:bg-primary-dark shadow-lg shadow-primary/25'
+                  : 'border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800'
+              }`}
+            >
+              {plan.cta.text}
+            </a>
+
+            {plan.note && (
+              <p class="text-center text-xs text-gray-400 mt-3">{plan.note}</p>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

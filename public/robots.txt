@@ -1,0 +1,21 @@
+# Robots.txt para Efactu.app
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://www.efactu.app/sitemap.xml
+
+# Optimización para buscadores específicos
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Evitar indexación de archivos innecesarios
+Disallow: /api/
+Disallow: /*.json$
+Disallow: /*.xml$

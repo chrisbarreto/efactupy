@@ -1,0 +1,28 @@
+---
+interface Stat {
+  value: string;
+  label: string;
+}
+
+const stats: Stat[] = [
+  { value: '24/7', label: 'Acceso al sistema' },
+  { value: '+500', label: 'Contadores asociados' },
+  { value: '100%', label: 'Cumplimiento Tributario' },
+  { value: 'iOS/Android', label: 'App Móvil Disponible' },
+];
+---
+
+<section class="py-20 bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-border-dark">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      {
+        stats.map((stat) => (
+          <div class="p-4">
+            <p class="text-3xl font-bold text-primary mb-2">{stat.value}</p>
+            <p class="text-gray-600 dark:text-gray-400 font-medium">{stat.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
